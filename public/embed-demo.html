@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142026">
+  <title>The Far North · Scroll Story</title>
+  <link rel="icon" type="image/svg+xml" href="./story-mark.svg">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root { color-scheme: dark; --header: 57px; }
+    body { margin: 0; background: #101e25; color: #edf5ed; font: 1rem/1.58 system-ui, sans-serif; }
+    a { color: #d7edc6; text-underline-offset: .2em; }
+    header {
+      position: sticky; top: 0; z-index: 3; height: var(--header); display: flex; align-items: center;
+      justify-content: space-between; gap: .6rem; padding: .55rem clamp(.9rem, 3.9vw, 3rem); border-bottom: 1px solid #4c666c;
+      background: #182c32fa;
+    }
+    header span { display: flex; align-items: center; gap: .58rem; color: #eff6ea; font-weight: 660; letter-spacing: -.024em; }
+    header img { border-radius: 7px; }
+    header a { font-size: .875rem; white-space: nowrap; }
+    scroll-story { --scroll-story-top: var(--header); }
+    .notes { padding: clamp(2.35rem, 7vw, 6.5rem) max(1rem, 7.8vw); background: #182e33; }
+    .notes-inner { max-width: 640px; }
+    h1 { margin: 0 0 .64rem; font-size: clamp(2.2rem, 4.4vw, 4.15rem); font-weight: 520; letter-spacing: -.054em; line-height: 1.03; }
+    p { margin: .55rem 0 0; color: #c8dbd6; }
+    details { margin-top: 1.25rem; padding: .75rem .95rem; border: 1px solid #547073; border-radius: 7px; background: #243d40; }
+    summary { cursor: pointer; font-weight: 620; color: #e3f2dc; }
+    summary:focus-visible, a:focus-visible { outline: 2px solid #d7edc6; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <span><img width="31" height="31" src="./story-mark.svg" alt="">The Far North</span>
+    <a href="./">Open the editor</a>
+  </header>
+  <main>
+    <scroll-story>The Far North</scroll-story>
+    <section class="notes">
+      <div class="notes-inner">
+        <h1>Back on shore</h1>
+        <p>The Far North is a fictional expedition told in three scroll-driven chapters.</p>
+        <details>
+          <summary>Read the field note</summary>
+          <p>The light held until the bay went quiet. By then, the route we had traced through the ice was already closing behind us.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <script src="./scroll-story.js"></script>
+  <script>
+    document.querySelector('scroll-story').story = ScrollStory.expedition('./')
+  </script>
+</body>
+</html>
